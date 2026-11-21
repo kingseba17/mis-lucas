@@ -1,0 +1,11 @@
+{
+  "name": "mis-lucas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "App personal de gastos. Los datos viven solo en tu dispositivo.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "dev": "node tools/servidor.mjs"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Mis Lucas",
+  "short_name": "Mis Lucas",
+  "description": "Registra tus gastos en segundos. Tus datos se quedan en tu dispositivo.",
+  "lang": "es-CL",
+  "start_url": "./#agregar",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7F2",
+  "theme_color": "#D9704F",
+  "icons": [
+    { "src": "icons/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

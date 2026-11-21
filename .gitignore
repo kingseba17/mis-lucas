@@ -1,0 +1,12 @@
+# Nunca subir datos personales a GitHub
+*.csv
+*.xlsx
+mis-lucas-respaldo*.json
+respaldos/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.claude/
+node_modules/
