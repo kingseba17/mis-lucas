@@ -2,7 +2,7 @@
 // Estrategia: responde desde la copia guardada y, en segundo plano, busca la versión nueva
 // (la verás la próxima vez que abras la app).
 // Cuando publiques cambios grandes, sube el número de VERSION para renovar todo de una vez.
-const VERSION = 'mis-lucas-v1';
+const VERSION = 'mis-lucas-v2'; // v2: arreglo de la pantalla que no respondía en iPhone
 
 const ARCHIVOS = [
   './',

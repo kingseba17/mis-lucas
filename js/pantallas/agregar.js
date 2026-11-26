@@ -292,7 +292,21 @@ export function render(cont, ctx = {}) {
   });
 
   // ---------- Guardar ----------
+  let guardando = false;
   async function guardar() {
+    if (guardando) return; // evita guardar dos veces con un doble toque
+    guardando = true;
+    try {
+      await guardarDeVerdad();
+    } catch (error) {
+      console.error(error);
+      toast(`No pude guardar: ${error?.message || error}. Intenta de nuevo.`);
+    } finally {
+      guardando = false;
+    }
+  }
+
+  async function guardarDeVerdad() {
     if (!s.monto) { sacudir(montoEl); toast('Escribe el monto'); return; }
     if (!s.categoriaId) { sacudir(catsEl); toast('Elige una categoría'); return; }
     const datos = {

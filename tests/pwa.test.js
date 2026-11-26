@@ -21,6 +21,22 @@ test('el modo sin internet guarda todos los archivos de la app', () => {
   }
 });
 
+test('los campos invisibles sobre un chip no tapan la pantalla (bug del iPhone)', () => {
+  // Un input/select con position:absolute + inset:0 necesita un padre con position:relative.
+  // Si no, cubre toda la pantalla y ningún botón responde.
+  const css = readFileSync(join(raiz, 'css/app.css'), 'utf8');
+  const capas = [...css.matchAll(/([^{}]+)\{[^}]*position:\s*absolute;[^}]*inset:\s*0[^}]*\}/g)]
+    .flatMap((m) => m[1].split(',').map((s) => s.trim()))
+    .filter((s) => /\b(input|select)\b/.test(s));
+  assert.ok(capas.length > 0);
+  for (const selector of capas) {
+    const padre = selector.split(/\s+/)[0]; // ".chip-fecha input" → ".chip-fecha"
+    const regla = new RegExp(`(^|[,}\\s])${padre.replace('.', '\\.')}\\s*[,{][^}]*`, 'g');
+    const conRelative = [...css.matchAll(regla)].some((m) => /position:\s*relative/.test(css.slice(m.index, css.indexOf('}', m.index))));
+    assert.ok(conRelative, `${padre} necesita position: relative (si no, "${selector}" tapa toda la pantalla)`);
+  }
+});
+
 test('manifest válido para instalar en el iPhone', () => {
   const m = JSON.parse(readFileSync(join(raiz, 'manifest.webmanifest'), 'utf8'));
   assert.equal(m.display, 'standalone');

@@ -60,7 +60,7 @@ export async function guardarCategoria(c) {
   const i = estado.categorias.findIndex((x) => x.id === c.id);
   if (i >= 0) estado.categorias[i] = c;
   else estado.categorias.push({ ...c, orden: estado.categorias.length });
-  await db.guardar('categorias', c.orden == null ? estado.categorias.at(-1) : c);
+  await db.guardar('categorias', c.orden == null ? estado.categorias[estado.categorias.length - 1] : c);
 }
 
 export async function moverCategoria(id, delta) {

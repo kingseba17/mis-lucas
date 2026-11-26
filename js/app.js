@@ -107,9 +107,31 @@ async function iniciar() {
     mostrar();
   } catch (err) {
     console.error(err);
-    vista.innerHTML = `<p class="vacio-msg">No pude abrir la base de datos de este navegador.<br>Si estás en modo privado, ábrela en una ventana normal.</p>`;
+    vista.innerHTML = `<div class="vacio-msg">
+      <p>No pude abrir tus datos en este navegador.</p>
+      <p class="texto-2" style="font-size:14px;margin:8px 0">${String(err?.message || err).replace(/[<>&]/g, '')}</p>
+      <button type="button" class="boton primario" id="reintentar">Reintentar</button>
+    </div>`;
+    vista.querySelector('#reintentar').addEventListener('click', () => location.reload());
   }
 }
+
+// Si algo falla, que se vea en pantalla (en el iPhone no hay consola donde mirarlo).
+let ultimoAviso = 0;
+function avisarError(motivo) {
+  console.error(motivo);
+  if (Date.now() - ultimoAviso < 3000) return;
+  ultimoAviso = Date.now();
+  toast(`Algo falló: ${motivo?.message || motivo}`);
+}
+window.addEventListener('error', (e) => avisarError(e.error || e.message));
+window.addEventListener('unhandledrejection', (e) => avisarError(e.reason));
+
+// Al volver a la app después de un rato, revisa que la base de datos siga conectada.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') obtenerConfigPrueba().catch(avisarError);
+});
+const obtenerConfigPrueba = () => import('./db.js').then((db) => db.obtener('config', 'ejemploOfrecido'));
 
 iniciar();
 
@@ -117,5 +139,13 @@ iniciar();
 // (Para probarlo en el computador, abre http://localhost:5173/?sw)
 const esLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
 if ('serviceWorker' in navigator && (!esLocal || new URLSearchParams(location.search).has('sw'))) {
+  const habiaVersion = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js').catch((err) => console.warn('Sin modo offline:', err));
+  // Cuando llega una versión nueva de la app, recarga una vez para usarla al tiro.
+  let recargando = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!habiaVersion || recargando) return;
+    recargando = true;
+    location.reload();
+  });
 }
