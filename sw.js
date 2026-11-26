@@ -2,7 +2,10 @@
 // Estrategia: responde desde la copia guardada y, en segundo plano, busca la versión nueva
 // (la verás la próxima vez que abras la app).
 // Cuando publiques cambios grandes, sube el número de VERSION para renovar todo de una vez.
-const VERSION = 'mis-lucas-v2'; // v2: arreglo de la pantalla que no respondía en iPhone
+// v2: arreglo de la pantalla que no respondía en iPhone.
+// v3: solo borra cachés propias (kingseba17.github.io es compartido con otras apps tuyas).
+const PREFIJO = 'mis-lucas-';
+const VERSION = `${PREFIJO}v3`;
 
 const ARCHIVOS = [
   './',
@@ -26,7 +29,8 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((claves) => Promise.all(claves.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      // Solo las versiones viejas de Mis Lucas: otras apps del mismo dominio tienen sus propias cachés.
+      .then((claves) => Promise.all(claves.filter((k) => k.startsWith(PREFIJO) && k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });

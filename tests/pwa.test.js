@@ -37,6 +37,11 @@ test('los campos invisibles sobre un chip no tapan la pantalla (bug del iPhone)'
   }
 });
 
+test('el service worker solo borra cachés de Mis Lucas (el dominio se comparte con otras apps)', () => {
+  assert.match(sw, /filter\(\(k\) => k\.startsWith\(PREFIJO\) && k !== VERSION\)/);
+  assert.match(sw, /const PREFIJO = 'mis-lucas-'/);
+});
+
 test('manifest válido para instalar en el iPhone', () => {
   const m = JSON.parse(readFileSync(join(raiz, 'manifest.webmanifest'), 'utf8'));
   assert.equal(m.display, 'standalone');
